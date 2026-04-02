@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Beautifier Studio</title>
+    <meta
+      name="description"
+      content="A polished online JavaScript beautifier with side-by-side input and formatted output."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <span class="eyebrow">Developer Tool</span>
+          <h1>JavaScript Beautifier Studio</h1>
+          <p>
+            Paste minified or messy JavaScript on the left. Get clean,
+            readable, properly structured code on the right.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="sampleBtn" class="btn btn-secondary">Load Sample</button>
+          <button id="beautifyBtnTop" class="btn btn-primary">Beautify Now</button>
+        </div>
+      </header>
+
+      <section class="control-panel card">
+        <div class="control-grid">
+          <label>
+            <span>Indent size</span>
+            <select id="indentSize">
+              <option value="2">2 spaces</option>
+              <option value="4" selected>4 spaces</option>
+              <option value="8">8 spaces</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Indent character</span>
+            <select id="indentChar">
+              <option value=" ">Space</option>
+              <option value="\t">Tab</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Max preserved new lines</span>
+            <input id="maxPreserveNewlines" type="number" min="0" max="10" value="2" />
+          </label>
+
+          <label>
+            <span>Wrap line length</span>
+            <input id="wrapLineLength" type="number" min="0" max="200" value="0" />
+          </label>
+
+          <label>
+            <span>Brace style</span>
+            <select id="braceStyle">
+              <option value="collapse" selected>Collapse</option>
+              <option value="expand">Expand</option>
+              <option value="end-expand">End Expand</option>
+              <option value="none">None</option>
+            </select>
+          </label>
+
+          <label>
+            <span>End with newline</span>
+            <select id="endWithNewline">
+              <option value="true" selected>Yes</option>
+              <option value="false">No</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <label class="toggle">
+            <input id="preserveNewlines" type="checkbox" checked />
+            <span>Preserve new lines</span>
+          </label>
+          <label class="toggle">
+            <input id="spaceInEmptyParen" type="checkbox" />
+            <span>Space in empty parentheses</span>
+          </label>
+          <label class="toggle">
+            <input id="spaceAfterAnonFunction" type="checkbox" checked />
+            <span>Space after anonymous function</span>
+          </label>
+          <label class="toggle">
+            <input id="keepArrayIndentation" type="checkbox" />
+            <span>Keep array indentation</span>
+          </label>
+        </div>
+      </section>
+
+      <main class="workspace">
+        <section class="editor-panel card">
+          <div class="panel-header">
+            <div>
+              <h2>Input JavaScript</h2>
+              <p>Paste or type your raw JavaScript here.</p>
+            </div>
+            <div class="panel-actions">
+              <button id="pasteBtn" class="btn btn-ghost">Paste</button>
+              <button id="clearBtn" class="btn btn-ghost">Clear</button>
+            </div>
+          </div>
+          <textarea
+            id="inputCode"
+            spellcheck="false"
+            placeholder="Paste minified or unreadable JavaScript here..."
+          ></textarea>
+          <div class="panel-footer">
+            <span id="inputStats">0 characters</span>
+            <button id="beautifyBtnBottom" class="btn btn-primary">Beautify Code</button>
+          </div>
+        </section>
+
+        <section class="editor-panel card">
+          <div class="panel-header">
+            <div>
+              <h2>Beautified Output</h2>
+              <p>Formatted JavaScript appears here instantly.</p>
+            </div>
+            <div class="panel-actions">
+              <button id="copyBtn" class="btn btn-ghost">Copy</button>
+              <button id="downloadBtn" class="btn btn-ghost">Download .js</button>
+            </div>
+          </div>
+          <textarea
+            id="outputCode"
+            spellcheck="false"
+            placeholder="Beautified code will appear here..."
+            readonly
+          ></textarea>
+          <div class="panel-footer">
+            <span id="outputStats">0 characters</span>
+            <span id="statusBadge" class="status-badge">Ready</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify.min.js"></script>
+    <script src="beautifier.js"></script>
+    <script src="other.js"></script>
+  </body>
+</html>
